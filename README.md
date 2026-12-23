@@ -1,17 +1,17 @@
 # GeometricIntegratorsDiffEq.jl
 
-[![Build Status](https://github.com/SciML/GeometricIntegratorsDiffEq.jl/workflows/CI/badge.svg)](https://github.com/SciML/GeometricIntegratorsDiffEq.jl/actions?query=workflow%3ACI)
-[![Coverage Status](https://coveralls.io/repos/JuliaDiffEq/GeometricIntegratorsDiffEq.jl/badge.svg?branch=master&service=github)](https://coveralls.io/github/JuliaDiffEq/GeometricIntegratorsDiffEq.jl?branch=master)
-[![codecov.io](http://codecov.io/github/JuliaDiffEq/GeometricIntegratorsDiffEq.jl/coverage.svg?branch=master)](http://codecov.io/github/JuliaDiffEq/GeometricIntegratorsDiffEq.jl?branch=master)
+[![Build Status](https://github.com/SciML/GeometricIntegratorsDiffEq.jl/actions/workflows/Tests.yml/badge.svg)](https://github.com/SciML/GeometricIntegratorsDiffEq.jl/actions/workflows/Tests.yml)
+[![Coverage Status](https://coveralls.io/repos/github/SciML/GeometricIntegratorsDiffEq.jl/badge.svg?branch=master&service=github)](https://coveralls.io/github/SciML/GeometricIntegratorsDiffEq.jl?branch=master)
+[![codecov.io](https://codecov.io/gh/SciML/GeometricIntegratorsDiffEq.jl/coverage.svg?branch=master)](https://codecov.io/gh/SciML/GeometricIntegratorsDiffEq.jl?branch=master)
 
 This package contains bindings for GeometricIntegrators.jl to allow it to be used with the
-JuliaDiffEq common interface. For more information on using the solvers from this
-package, see the [DifferentialEquations.jl documentation](https://diffeq.sciml.ai/stable/).
+SciML common interface. For more information on using the solvers from this
+package, see the [DifferentialEquations.jl documentation](https://docs.sciml.ai/DiffEqDocs/stable/).
 
 
 ## Common API Usage
 
-This library adds the common interface to GeometricIntegrators.jl's solvers. [See the DifferentialEquations.jl documentation for details on the interface](https://diffeq.sciml.ai/stable/index.html). Following the Lorenz example from [the ODE tutorial](https://diffeq.sciml.ai/stable/tutorials/ode_example/), we can solve this using `GIEuler` via the following:
+This library adds the common interface to GeometricIntegrators.jl's solvers. [See the DifferentialEquations.jl documentation for details on the interface](https://docs.sciml.ai/DiffEqDocs/stable/). Following the Lorenz example from [the ODE tutorial](https://docs.sciml.ai/DiffEqDocs/stable/tutorials/ode_example/), we can solve this using `GIEuler` via the following:
 
 ```julia
 using GeometricIntegratorsDiffEq
@@ -27,4 +27,4 @@ sol = solve(prob,GIEuler(),dt=0.1)
 using Plots; plot(sol,vars=(1,2,3))
 ```
 
-The options available in `solve` are documented [at the common solver options page](https://diffeq.sciml.ai/stable/basics/common_solver_opts/). The available methods are documented [at the ODE solvers page](https://diffeq.sciml.ai/stable/solvers/ode_solve#GeometricIntegrators.jl-1).
+The options available in `solve` are documented [at the common solver options page](https://docs.sciml.ai/DiffEqDocs/stable/basics/common_solver_opts/). The available methods are documented [at the ODE solvers page](https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve#GeometricIntegrators.jl-1).
