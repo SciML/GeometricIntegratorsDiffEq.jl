@@ -1,5 +1,4 @@
 using GeometricIntegratorsDiffEq
-using GeometricIntegrators
 using DiffEqBase: solve, SecondOrderODEProblem
 import ODEProblemLibrary: prob_ode_2Dlinear
 using SciMLBase: successful_retcode
