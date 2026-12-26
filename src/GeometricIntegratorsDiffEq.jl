@@ -1,5 +1,14 @@
 module GeometricIntegratorsDiffEq
 
+# Load the geometric stack before the SciML stack to reduce startup work.
+using GeometricIntegrators: GeometricIntegrators, CrankNicolson, Crouzeix,
+    ExplicitEuler, ExplicitMidpoint, Gauss, Heun2, Heun3, ImplicitEuler,
+    ImplicitMidpoint, KraaijevangerSpijker, Kutta3, LobattoIIIA,
+    LobattoIIIAIIIB, LobattoIIIB, LobattoIIIBIIIA, LobattoIIIC, LobattoIIID,
+    LobattoIIIE, LobattoIIIF, QinZhang, RK4, RK416, RK438, RadauIA,
+    RadauIIA, Ralston2, Ralston3, Runge2, SRK3, SSPRK3, SymplecticEulerA,
+    SymplecticEulerB, integrate
+
 using DiffEqBase: DiffEqBase
 using SciMLBase: SciMLBase
 using SciMLLogging: @SciMLMessage
@@ -20,14 +29,6 @@ using SciMLBase: DynamicalODEFunction, DynamicalODEProblem, EnsembleAnalysis,
     EnsembleSplitThreads, EnsembleSummary, EnsembleThreads, NullParameters, ODEFunction,
     ODEProblem, ODESolution, ReturnCode, SecondOrderODEProblem, remake, solve,
     successful_retcode
-
-using GeometricIntegrators: GeometricIntegrators, CrankNicolson, Crouzeix,
-    ExplicitEuler, ExplicitMidpoint, Gauss, Heun2, Heun3, ImplicitEuler,
-    ImplicitMidpoint, KraaijevangerSpijker, Kutta3, LobattoIIIA,
-    LobattoIIIAIIIB, LobattoIIIB, LobattoIIIBIIIA, LobattoIIIC, LobattoIIID,
-    LobattoIIIE, LobattoIIIF, QinZhang, RK4, RK416, RK438, RadauIA,
-    RadauIIA, Ralston2, Ralston3, Runge2, SRK3, SSPRK3, SymplecticEulerA,
-    SymplecticEulerB, integrate
 
 const warnkeywords = (
     :save_idxs, :d_discontinuities, :unstable_check, :save_everystep,
@@ -50,18 +51,6 @@ end
 
 include("algorithms.jl")
 include("solve.jl")
-
-using PrecompileTools: @compile_workload, @setup_workload
-
-@setup_workload begin
-    @compile_workload begin
-        GIEuler()
-        GIMidpoint()
-        GIHeun2()
-        GIGLRK(2)
-        newton_solver_method()
-    end
-end
 
 export GeometricIntegratorAlgorithm, GIEuler, GIMidpoint, GIHeun2, GIHeun3,
     GIRalston2, GIRalston3, GIRunge, GIKutta, GIRK4, GIRK416, GIRK438, GISSPRK3,

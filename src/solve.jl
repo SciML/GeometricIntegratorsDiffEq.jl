@@ -83,10 +83,10 @@ function SciMLBase.__solve(
         end
     end
 
-    if u isa Tuple
-        sizeu = size(u[1])
+    sizeu = if u isa Tuple
+        size(u[1])
     else
-        sizeu = size(u)
+        size(u)
     end
 
     p = prob.p
