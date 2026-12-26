@@ -34,7 +34,7 @@ const warnkeywords = (
     :save_end, :initialize_save, :adaptive, :abstol, :reltol, :dtmax,
     :dtmin, :force_dtmin, :internalnorm, :gamma, :beta1, :beta2,
     :qmax, :qmin, :qsteady_min, :qsteady_max, :qoldinit, :failfactor,
-    :maxiters, :isoutofdomain, :unstable_check,
+    :maxiters, :isoutofdomain,
     :calck, :progress, :tstops, :saveat, :dense,
 )
 
