@@ -92,7 +92,6 @@ function SciMLBase.__solve(
     p = prob.p
 
     _alg = get_method_from_alg(alg)
-    needs_solver = requires_newton_solver(alg)
 
     if prob.problem_type isa SciMLBase.StandardODEProblem
         # Create function wrapper for GeometricIntegrators API
@@ -115,11 +114,7 @@ function SciMLBase.__solve(
         end
 
         ode = GeometricIntegrators.ODEProblem(v!, prob.tspan, dt, vec(prob.u0))
-        if needs_solver
-            sol = integrate(ode, _alg; solver = newton_solver_method())
-        else
-            sol = integrate(ode, _alg)
-        end
+        sol = integrate(ode, _alg)
 
         if save_start
             start_idx = 1
@@ -166,11 +161,7 @@ function SciMLBase.__solve(
         pode = GeometricIntegrators.PODEProblem(
             v!, f!, prob.tspan, dt, vec(prob.u0.x[1]), vec(prob.u0.x[2])
         )
-        if needs_solver
-            sol = integrate(pode, _alg; solver = newton_solver_method())
-        else
-            sol = integrate(pode, _alg)
-        end
+        sol = integrate(pode, _alg)
 
         if save_start
             start_idx = 1
@@ -192,19 +183,6 @@ function SciMLBase.__solve(
         retcode = ReturnCode.Success
     )
 end
-
-# Use multiple dispatch for requires_newton_solver - matches get_method_from_alg pattern
-# Algorithms that require a Newton solver for implicit stages
-requires_newton_solver(::GIRadauIA) = true
-requires_newton_solver(::GIRadauIIA) = true
-requires_newton_solver(::GILobattoIIIA) = true
-requires_newton_solver(::GILobattoIIIC) = true
-requires_newton_solver(::GILobattoIIIC̄) = true
-requires_newton_solver(::GILobattoIIID) = true
-requires_newton_solver(::GILobattoIIIE) = true
-requires_newton_solver(::GILobattoIIIF) = true
-# Default: no Newton solver required
-requires_newton_solver(::GeometricIntegratorAlgorithm) = false
 
 # Use multiple dispatch for better type inference and cleaner code
 get_method_from_alg(::GIEuler) = ExplicitEuler()

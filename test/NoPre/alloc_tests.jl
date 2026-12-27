@@ -30,27 +30,4 @@ using Test
             true
         end
     end
-
-    # Test that Newton solver check is allocation-free
-    @testset "requires_newton_solver" begin
-        @test begin
-            @check_allocs checkns1(::GIEuler) = GeometricIntegratorsDiffEq.requires_newton_solver(GIEuler())
-            true
-        end
-
-        @test begin
-            @check_allocs checkns2(::GIRadauIA) = GeometricIntegratorsDiffEq.requires_newton_solver(GIRadauIA(2))
-            true
-        end
-
-        @test begin
-            @check_allocs checkns3(::GILobattoIIIA) = GeometricIntegratorsDiffEq.requires_newton_solver(GILobattoIIIA(3))
-            true
-        end
-
-        @test begin
-            @check_allocs checkns4(::GIImplicitMidpoint) = GeometricIntegratorsDiffEq.requires_newton_solver(GIImplicitMidpoint())
-            true
-        end
-    end
 end

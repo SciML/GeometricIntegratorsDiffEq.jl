@@ -13,7 +13,6 @@ using DiffEqBase: DiffEqBase
 using SciMLBase: SciMLBase
 using SciMLLogging: @SciMLMessage
 using RecursiveArrayTools: RecursiveArrayTools
-using SimpleSolvers: SimpleSolvers
 
 # The SciML common interface that GeometricIntegratorsDiffEq reexports (see the second
 # `export` below), so that `using GeometricIntegratorsDiffEq` on its own is enough to
@@ -41,12 +40,6 @@ const warnkeywords = (
 
 function __init__()
     return global warnlist = Set(warnkeywords)
-end
-
-newton_solver_method() = if isdefined(SimpleSolvers, :NewtonMethod)
-    SimpleSolvers.NewtonMethod()
-else
-    SimpleSolvers.Newton()
 end
 
 include("algorithms.jl")
