@@ -29,6 +29,13 @@ end
     end
 end
 
+@testset "Out-of-place Radau decay" begin
+    prob = ODEProblem((u, p, t) -> -u, [1.0], (0.0, 0.2))
+    sol = solve(prob, GIRadauIA(2); dt = 0.05)
+    @test successful_retcode(sol)
+    @test sol.u[end] ≈ [exp(-0.2)] atol = 1.0e-5
+end
+
 @testset "Second Order ODE Problems" begin
     # Second order ODE problem - use the new 5-argument convention with p parameter
     u0 = zeros(2)
