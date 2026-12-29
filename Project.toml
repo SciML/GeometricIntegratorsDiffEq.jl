@@ -12,7 +12,7 @@ SciMLLogging = "a6db7da4-7206-11f0-1eab-35f2a5dbe1d1"
 
 [compat]
 DiffEqBase = "7.5"
-GeometricIntegrators = "0.16.2, 0.18, 0.19, 0.21"
+GeometricIntegrators = "0.16.2, 0.18, 0.19, 0.21, 0.22"
 ODEProblemLibrary = "1"
 RecursiveArrayTools = "4.3"
 SafeTestsets = "0.1"
